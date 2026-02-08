@@ -1,0 +1,218 @@
+// 记录页面样式
+.quick-record {
+  margin-bottom: var(--spacing-lg);
+}
+
+.quick-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.quick-btn {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-medium);
+}
+
+.btn-success {
+  background-color: var(--color-success);
+  color: white;
+  
+  &:hover {
+    background-color: #28a745;
+  }
+}
+
+.btn-error {
+  background-color: var(--color-error);
+  color: white;
+  
+  &:hover {
+    background-color: #dc3545;
+  }
+}
+
+// 表单区域
+.form-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.picker-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background-color: var(--color-background-secondary);
+  border-radius: var(--radius-medium);
+  min-height: 48px;
+  
+  &:active {
+    background-color: var(--color-background-tertiary);
+  }
+}
+
+.picker-arrow {
+  color: var(--color-text-secondary);
+  font-size: 18px;
+  font-weight: 300;
+}
+
+// 比分输入
+.score-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background-color: var(--color-background-secondary);
+  border-radius: var(--radius-medium);
+  margin-bottom: var(--spacing-md);
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.score-label {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.score-field {
+  width: 80px;
+  height: 60px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  border: 2px solid var(--color-separator);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-background-tertiary);
+  
+  &:focus {
+    border-color: var(--color-primary);
+  }
+}
+
+.score-divider {
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--color-text-secondary);
+  margin: 0 var(--spacing-sm);
+}
+
+.result-preview {
+  text-align: center;
+  padding: var(--spacing-sm);
+}
+
+.result-text {
+  font-size: 16px;
+  font-weight: 600;
+  
+  &.win {
+    color: var(--color-success);
+  }
+  
+  &.lose {
+    color: var(--color-error);
+  }
+}
+
+// 时长选择
+.duration-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.duration-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-background-secondary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-separator);
+  border-radius: var(--radius-medium);
+  font-size: 14px;
+  transition: all 0.2s ease;
+  
+  &.active {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+  }
+  
+  &:not(.active):active {
+    background-color: var(--color-background-tertiary);
+  }
+}
+
+// 标签选择
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.tag-btn {
+  padding: var(--spacing-xs) var(--spacing-md);
+  background-color: var(--color-background-secondary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-separator);
+  border-radius: 20px;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  
+  &.active {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+  }
+  
+  &:not(.active):active {
+    background-color: var(--color-background-tertiary);
+  }
+}
+
+// 备注输入
+.notes-input {
+  width: 100%;
+  min-height: 80px;
+  padding: var(--spacing-md);
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-separator);
+  border-radius: var(--radius-medium);
+  font-size: 14px;
+  line-height: 1.5;
+  
+  &:focus {
+    border-color: var(--color-primary);
+    outline: none;
+  }
+}
+
+.char-count {
+  text-align: right;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+// 提交区域
+.submit-section {
+  padding: var(--spacing-lg) 0;
+  margin-top: var(--spacing-xl);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-size: 16px;
+  font-weight: 600;
+}

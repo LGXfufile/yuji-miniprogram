@@ -1,0 +1,149 @@
+name: Deploy Yuji MiniProgram
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: './package.json'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: TypeScript type check
+      run: npm run type-check
+      
+    - name: ESLint check
+      run: npm run lint
+      
+    - name: Build project
+      run: npm run build:weapp
+      
+    - name: Install miniprogram-ci
+      run: npm install -g miniprogram-ci
+      
+    - name: Deploy cloud functions
+      if: github.ref == 'refs/heads/main'
+      env:
+        WX_CLOUD_ENV: ${{ secrets.WX_CLOUD_ENV }}
+        WX_APP_ID: ${{ secrets.WX_APP_ID }}
+        WX_PRIVATE_KEY_PATH: ${{ secrets.WX_PRIVATE_KEY_PATH }}
+      run: |
+        echo "部署云函数到微信云开发环境"
+        # 这里需要使用微信开发者工具CLI或相关API
+        # 实际部署时需要配置具体的云函数部署脚本
+        
+    - name: Upload to WeChat Mini Program
+      if: github.ref == 'refs/heads/main'
+      env:
+        WX_APP_ID: ${{ secrets.WX_APP_ID }}
+        WX_PRIVATE_KEY: ${{ secrets.WX_PRIVATE_KEY }}
+      run: |
+        echo "上传小程序代码包"
+        # 使用 miniprogram-ci 上传代码
+        node -e "
+        const ci = require('miniprogram-ci');
+        const path = require('path');
+        
+        const project = new ci.Project({
+          appid: process.env.WX_APP_ID,
+          type: 'miniProgram',
+          projectPath: path.resolve('./dist'),
+          privateKeyPath: process.env.WX_PRIVATE_KEY_PATH || './private.key',
+          ignores: ['node_modules/**/*']
+        });
+        
+        ci.upload({
+          project,
+          version: process.env.GITHUB_SHA.substring(0, 7),
+          desc: process.env.GITHUB_EVENT_HEAD_COMMIT_MESSAGE || 'Auto deploy from GitHub Actions',
+          setting: {
+            es6: true,
+            es7: true,
+            minifyJS: true,
+            minifyWXML: true,
+            minifyWXSS: true,
+            autoPrefixWXSS: true
+          },
+          onProgressUpdate: console.log
+        }).then(result => {
+          console.log('上传成功:', result);
+        }).catch(error => {
+          console.error('上传失败:', error);
+          process.exit(1);
+        });
+        "
+        
+    - name: Deploy to Vercel (H5 version)
+      if: github.ref == 'refs/heads/main'
+      env:
+        VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+        VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      run: |
+        # 构建H5版本
+        npm run build:h5
+        
+        # 安装Vercel CLI
+        npm install -g vercel
+        
+        # 部署到Vercel
+        vercel --token $VERCEL_TOKEN --prod --yes
+        
+    - name: Send notification to Feishu
+      if: always()
+      env:
+        FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+      run: |
+        # 发送飞书通知
+        curl -X POST $FEISHU_WEBHOOK \
+          -H 'Content-Type: application/json' \
+          -d '{
+            "msg_type": "text",
+            "content": {
+              "text": "🏸 羽迹小程序部署通知\n分支: ${{ github.ref }}\n提交: ${{ github.event.head_commit.message }}\n状态: ${{ job.status }}\n链接: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            }
+          }'
+          
+    - name: Create Release
+      if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: v${{ github.run_number }}
+        release_name: Release v${{ github.run_number }}
+        body: |
+          ## 🏸 羽迹小程序 v${{ github.run_number }}
+          
+          ### 更新内容
+          ${{ github.event.head_commit.message }}
+          
+          ### 部署信息
+          - 构建时间: ${{ github.event.head_commit.timestamp }}
+          - 提交SHA: ${{ github.sha }}
+          - 分支: ${{ github.ref }}
+          
+          ### 功能特性
+          - ✅ 用户登录与个人信息管理
+          - ✅ 比赛记录与数据统计
+          - ✅ 热力图可视化展示
+          - ✅ 苹果风格UI设计
+          - ✅ 微信云开发后端
+          
+        draft: false
+        prerelease: false

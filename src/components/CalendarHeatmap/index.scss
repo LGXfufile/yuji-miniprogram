@@ -1,0 +1,176 @@
+.heatmap-container {
+  padding: var(--spacing-md);
+  background-color: var(--color-background-tertiary);
+  border-radius: var(--radius-medium);
+  overflow-x: auto;
+}
+
+.month-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+  padding-left: 30px; // 为星期标签留空间
+}
+
+.month-label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  flex: 1;
+  text-align: center;
+}
+
+.heatmap-content {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.week-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-right: var(--spacing-xs);
+}
+
+.week-label {
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  height: 12px;
+  line-height: 12px;
+  text-align: center;
+  width: 20px;
+}
+
+.heatmap-grid {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.week-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.day-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  // 强度等级颜色
+  &.intensity-0 {
+    background-color: var(--color-background-secondary);
+    border: 1px solid var(--color-separator);
+  }
+  
+  &.intensity-1 {
+    background-color: rgba(0, 122, 255, 0.2);
+  }
+  
+  &.intensity-2 {
+    background-color: rgba(0, 122, 255, 0.4);
+  }
+  
+  &.intensity-3 {
+    background-color: rgba(0, 122, 255, 0.6);
+  }
+  
+  &.intensity-4 {
+    background-color: rgba(0, 122, 255, 0.8);
+  }
+  
+  &.other-month {
+    opacity: 0.3;
+  }
+  
+  &:hover {
+    transform: scale(1.2);
+    z-index: 1;
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.day-count {
+  font-size: 8px;
+  color: white;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  position: absolute;
+  pointer-events: none;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-separator);
+}
+
+.legend-label {
+  font-size: 10px;
+  color: var(--color-text-secondary);
+}
+
+.legend-colors {
+  display: flex;
+  gap: 2px;
+}
+
+.legend-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  
+  &.intensity-0 {
+    background-color: var(--color-background-secondary);
+    border: 1px solid var(--color-separator);
+  }
+  
+  &.intensity-1 {
+    background-color: rgba(0, 122, 255, 0.2);
+  }
+  
+  &.intensity-2 {
+    background-color: rgba(0, 122, 255, 0.4);
+  }
+  
+  &.intensity-3 {
+    background-color: rgba(0, 122, 255, 0.6);
+  }
+  
+  &.intensity-4 {
+    background-color: rgba(0, 122, 255, 0.8);
+  }
+}
+
+// 响应式适配
+@media (max-width: 375px) {
+  .heatmap-container {
+    padding: var(--spacing-sm);
+  }
+  
+  .day-cell {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .month-label {
+    font-size: 10px;
+  }
+  
+  .week-label {
+    font-size: 8px;
+    width: 16px;
+  }
+}

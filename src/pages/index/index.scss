@@ -1,0 +1,268 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: var(--spacing-xl);
+}
+
+.login-content {
+  background: var(--color-background-tertiary);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 320px;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  margin-bottom: var(--spacing-lg);
+}
+
+.app-name {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+  display: block;
+}
+
+.app-desc {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-2xl);
+  display: block;
+  line-height: 1.6;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: var(--spacing-lg);
+}
+
+// 首页样式
+.user-card {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: white;
+  margin-bottom: var(--spacing-lg);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-right: var(--spacing-md);
+  border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.user-details {
+  flex: 1;
+}
+
+.username {
+  font-size: 20px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.user-level {
+  font-size: 14px;
+  opacity: 0.8;
+  display: block;
+}
+
+.stats-preview {
+  display: flex;
+  justify-content: space-around;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+  font-size: 12px;
+  opacity: 0.8;
+  display: block;
+}
+
+// 今日统计
+.today-stats {
+  margin-bottom: var(--spacing-lg);
+}
+
+.today-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background-color: var(--color-background-secondary);
+  border-radius: var(--radius-medium);
+}
+
+.today-count {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.today-wins {
+  font-size: 14px;
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.empty-today {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.empty-text {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+  display: block;
+}
+
+// 快捷操作
+.quick-actions {
+  margin-bottom: var(--spacing-lg);
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-lg);
+  background-color: var(--color-background-secondary);
+  border-radius: var(--radius-medium);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  
+  &:active {
+    transform: scale(0.98);
+    background-color: var(--color-background-tertiary);
+  }
+}
+
+.action-icon {
+  font-size: 32px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.action-text {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+// 最近比赛
+.recent-matches {
+  margin-bottom: var(--spacing-lg);
+}
+
+.matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.match-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background-color: var(--color-background-secondary);
+  border-radius: var(--radius-medium);
+  transition: all 0.2s ease;
+  
+  &:active {
+    background-color: var(--color-background-tertiary);
+  }
+}
+
+.match-info {
+  flex: 1;
+}
+
+.match-type {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+  display: block;
+}
+
+.match-venue {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+  display: block;
+}
+
+.match-date {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  display: block;
+}
+
+.match-score {
+  text-align: right;
+}
+
+.score {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  display: block;
+  
+  &.win {
+    color: var(--color-success);
+  }
+  
+  &.lose {
+    color: var(--color-error);
+  }
+}
+
+.result {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+  
+  &:contains('胜') {
+    background-color: rgba(52, 199, 89, 0.1);
+    color: var(--color-success);
+  }
+  
+  &:contains('负') {
+    background-color: rgba(255, 59, 48, 0.1);
+    color: var(--color-error);
+  }
+}
